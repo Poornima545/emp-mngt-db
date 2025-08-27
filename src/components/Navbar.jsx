@@ -4,7 +4,7 @@ export default function Navbar() {
     const { user, logout } = useAuth();
 
     return (
-        <nav className="d-flex justify-content-between align-items-center py-2 mb-4 border-bottom">
+        <nav className="d-flex justify-content-between align-items-center py-2 mb-4">
             {user && (
                 <div>
                     {/* <span className="me-3">Welcome, {user.email}</span> */}

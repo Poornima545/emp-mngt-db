@@ -79,6 +79,7 @@ const EmployeeForm = ({ addEmployee, editingEmployee, updateEmployee }) => {
           className="form-control"
           required
         />
+        
       </div>
 
       <button type="submit" className="btn btn-primary w-100">
