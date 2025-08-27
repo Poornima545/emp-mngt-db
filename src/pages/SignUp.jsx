@@ -1,20 +1,17 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 import { supabase } from "../lib/supabaseClient";
 
-const Signup = () => {
+const SignUp = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    department: "",
-    role: "",
     password: "",
   });
-  const { name, email, department, role, password } = formData;
+
+  const { name, email, password } = formData;
   const [error, setError] = useState("");
   const navigate = useNavigate();
-  const { setUser } = useAuth();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -25,83 +22,78 @@ const Signup = () => {
     e.preventDefault();
     setError("");
 
-    // Creating account with Supabase Auth
-    const { data, error } = await supabase.auth.signUp({
+    const { data, error: signUpError } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: {
-          name,
-          department,
-          role,
-        },
+        data: { name },
       },
     });
 
-    if (error) {
-      setError(error.message);
+    if (signUpError) {
+      setError(signUpError.message);
     } else {
-      setUser(data.user);
+      alert("Signup successful! Please check your email to confirm.");
       navigate("/login");
     }
   };
 
   return (
-    <main>
-      <header>
-        <h1>Register</h1>
-      </header>
-      <form onSubmit={handleSignup}>
-        {error && <p>{error}</p>}
+    <main className="container mt-5">
+      <div
+        className="p-5 bg-light shadow rounded"
+        style={{ maxWidth: "450px", marginLeft: "50px", minHeight: "500px" }}
+      >
+        <header className="mb-4 text-center text-uppercase">
+          <h1>Register</h1>
+        </header>
+        <form onSubmit={handleSignup}>
+          {error && <p className="text-danger">{error}</p>}
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Enter Name"
-          value={name}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Enter Email"
-          value={email}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="department"
-          placeholder="Enter Department"
-          value={department}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="role"
-          placeholder="Enter Role"
-          value={role}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={handleChange}
-          required
-        />
-        <button type="submit">Signup</button>
-      </form>
+          <div className="mb-3">
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter Name"
+              value={name}
+              onChange={handleChange}
+              className="form-control"
+              required
+            />
+          </div>
+          <div className="mb-3">
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter Email"
+              value={email}
+              onChange={handleChange}
+              className="form-control"
+              required
+            />
+          </div>
+          <div className="mb-3">
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter Password"
+              value={password}
+              onChange={handleChange}
+              className="form-control"
+              required
+            />
+          </div>
+          <button type="submit" className="btn btn-primary w-100 text-uppercase">
+            Signup
+          </button>
+        </form>
 
-      <p>
-        Already have an account? <Link to="/login">Login</Link>
-      </p>
+        <p className="mt-3 text-end" style={{ textAlign: "left" }}>
+          Already have an account? <Link to="/login">Login</Link>
+        </p>
+      </div>
     </main>
   );
 };
 
-export default Signup;
+export default SignUp;

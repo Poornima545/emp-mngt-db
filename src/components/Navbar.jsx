@@ -4,12 +4,13 @@ export default function Navbar() {
     const { user, logout } = useAuth();
 
     return (
-        <nav>
-            <h3>Employee Dashboard</h3>
+        <nav className="d-flex justify-content-between align-items-center py-2 mb-4">
             {user && (
                 <div>
-                    <span>Welcome, {user.email}</span>
-                    <button onClick={logout}>Logout</button>
+                    {/* <span className="me-3">Welcome, {user.email}</span> */}
+                    <button className="btn btn-outline-danger btn-sm" onClick={logout}>
+                        Logout
+                    </button>
                 </div>
             )}
         </nav>

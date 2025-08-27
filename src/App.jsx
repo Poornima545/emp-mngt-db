@@ -9,10 +9,10 @@ function App() {
 
   return (
     <Routes>
-      <Route path="*" element={<Navigate to={user ? "/dashboard" : "/login"} />} />
       <Route path="/login" element={!user ? <Login /> : <Navigate to="/dashboard" />} />
-      <Route path="/signup" element={!user ? <SignUp /> : <Navigate to="/login" />} />
+      <Route path="/signup" element={!user ? <SignUp /> : <Navigate to="/dashboard" />} />
       <Route path="/dashboard" element={user ? <Dashboard /> : <Navigate to="/login" />} />
+      <Route path="*" element={<Navigate to={user ? "/dashboard" : "/login"} />} />
     </Routes>
   );
 }
