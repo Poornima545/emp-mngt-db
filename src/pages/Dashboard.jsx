@@ -40,7 +40,7 @@ const Dashboard = () => {
       <EmployeeForm
         addEmployee={addEmployee}
         editingEmployee={editingEmployee}
-        updatedEmployee={handleDeleteEmployee} />
+        onUpdatedEmployee={handleDeleteEmployee} />
 
       <EmployeeList
         employees={employees}
