@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 import { supabase } from "../lib/supabaseClient";
 
 const SignUp = () => {
@@ -27,7 +26,7 @@ const SignUp = () => {
       email,
       password,
       options: {
-        data: { name }, 
+        data: { name },
       },
     });
 
@@ -35,48 +34,64 @@ const SignUp = () => {
       setError(signUpError.message);
     } else {
       alert("Signup successful! Please check your email to confirm.");
-      navigate("/login"); 
+      navigate("/login");
     }
   };
 
   return (
-    <main>
-      <header>
-        <h1>Register</h1>
-      </header>
-      <form onSubmit={handleSignup}>
-        {error && <p style={{ color: "red" }}>{error}</p>}
+    <main className="container mt-5">
+      <div
+        className="p-5 bg-light shadow rounded"
+        style={{ maxWidth: "450px", marginLeft: "50px", minHeight: "500px" }}
+      >
+        <header className="mb-4 text-center text-uppercase">
+          <h1>Register</h1>
+        </header>
+        <form onSubmit={handleSignup}>
+          {error && <p className="text-danger">{error}</p>}
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Enter Name"
-          value={name}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Enter Email"
-          value={email}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={handleChange}
-          required
-        />
-        <button type="submit">Signup</button>
-      </form>
+          <div className="mb-3">
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter Name"
+              value={name}
+              onChange={handleChange}
+              className="form-control"
+              required
+            />
+          </div>
+          <div className="mb-3">
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter Email"
+              value={email}
+              onChange={handleChange}
+              className="form-control"
+              required
+            />
+          </div>
+          <div className="mb-3">
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter Password"
+              value={password}
+              onChange={handleChange}
+              className="form-control"
+              required
+            />
+          </div>
+          <button type="submit" className="btn btn-primary w-100 text-uppercase">
+            Signup
+          </button>
+        </form>
 
-      <p>
-        Already have an account? <Link to="/login">Login</Link>
-      </p>
+        <p className="mt-3 text-end" style={{ textAlign: "left" }}>
+          Already have an account? <Link to="/login">Login</Link>
+        </p>
+      </div>
     </main>
   );
 };

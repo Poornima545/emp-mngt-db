@@ -5,11 +5,10 @@ const EmployeeForm = ({ addEmployee, editingEmployee, updateEmployee }) => {
     name: "",
     email: "",
     role: "",
-    department: ""
+    department: "",
   });
 
-
-  //prefill form
+  // Prefill form if editing
   useEffect(() => {
     if (editingEmployee) {
       setFormData(editingEmployee);
@@ -33,44 +32,58 @@ const EmployeeForm = ({ addEmployee, editingEmployee, updateEmployee }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        name="name"
-        placeholder="Name"
-        value={formData.name}
-        onChange={handleChange}
-        required
-      />
+    <form onSubmit={handleSubmit} className="mt-3">
+      <div className="mb-3">
+        <input
+          type="text"
+          name="name"
+          placeholder="Name"
+          value={formData.name}
+          onChange={handleChange}
+          className="form-control"
+          required
+        />
+      </div>
 
-      <input
-        type="email"
-        name="email"
-        placeholder="Email"
-        value={formData.email}
-        onChange={handleChange}
-        required
-      />
+      <div className="mb-3">
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          value={formData.email}
+          onChange={handleChange}
+          className="form-control"
+          required
+        />
+      </div>
 
-      <input
-        type="text"
-        name="role"
-        placeholder="Role"
-        value={formData.role}
-        onChange={handleChange}
-        required
-      />
+      <div className="mb-3">
+        <input
+          type="text"
+          name="role"
+          placeholder="Role"
+          value={formData.role}
+          onChange={handleChange}
+          className="form-control"
+          required
+        />
+      </div>
 
-      <input
-        type="text"
-        name="department"
-        placeholder="Department"
-        value={formData.department}
-        onChange={handleChange}
-        required
-      />
+      <div className="mb-3">
+        <input
+          type="text"
+          name="department"
+          placeholder="Department"
+          value={formData.department}
+          onChange={handleChange}
+          className="form-control"
+          required
+        />
+      </div>
 
-      <button type="submit">Add Employee</button>
+      <button type="submit" className="btn btn-primary w-100">
+        {editingEmployee ? "Update Employee" : "Add Employee"}
+      </button>
     </form>
   );
 };

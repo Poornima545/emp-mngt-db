@@ -1,10 +1,10 @@
 export default function EmployeeList({ employees, onEdit, onDelete }) {
   return (
-    <div>
+    <div className="mt-4">
       <h3>Employee List</h3>
       {employees.length > 0 ? (
-        <table border="1" cellPadding="8" width="100%">
-          <thead>
+        <table className="table table-bordered table-striped">
+          <thead className="table-light">
             <tr>
               <th>Name</th>
               <th>Email</th>
@@ -21,8 +21,18 @@ export default function EmployeeList({ employees, onEdit, onDelete }) {
                 <td>{emp.role}</td>
                 <td>{emp.department}</td>
                 <td>
-                  <button onClick={() => onEdit(emp)}>Edit</button>
-                  <button onClick={() => onDelete(emp.id)}>Delete</button>
+                  <button
+                    className="btn btn-sm btn-outline-primary me-2"
+                    onClick={() => onEdit(emp)}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    className="btn btn-sm btn-outline-danger"
+                    onClick={() => onDelete(emp.id)}
+                  >
+                    Delete
+                  </button>
                 </td>
               </tr>
             ))}
