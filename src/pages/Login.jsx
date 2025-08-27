@@ -18,6 +18,7 @@ const Login = () => {
     const handleLogin = async (e) => {
         e.preventDefault()
         setError('')
+        console.log("Logging in with:", { email, password });
 
         if (!email || !password) {
             setError("Please enter email and password.");

@@ -5,10 +5,9 @@ export default function Navbar() {
 
     return (
         <nav>
-            <h3>Employee Dashboard</h3>
             {user && (
                 <div>
-                    <span>Welcome, {user.email}</span>
+                    {/* <span>Welcome, {user.email}</span> */}
                     <button onClick={logout}>Logout</button>
                 </div>
             )}

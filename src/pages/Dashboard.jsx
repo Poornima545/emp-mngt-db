@@ -34,9 +34,14 @@ const Dashboard = () => {
 
   return (
     <div>
-      <Navbar />
       <h2>Employee Management Dashboard</h2>
-      <EmployeeForm addEmployee={addEmployee} />
+      <Navbar />
+
+      <EmployeeForm
+        addEmployee={addEmployee}
+        editingEmployee={editingEmployee}
+        updatedEmployee={handleDeleteEmployee} />
+
       <EmployeeList
         employees={employees}
         onEdit={handleEditEmployee}

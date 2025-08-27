@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const EmployeeForm = ({ addEmployee }) => {
+const EmployeeForm = ({ addEmployee, editingEmployee, updateEmployee }) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -8,13 +8,27 @@ const EmployeeForm = ({ addEmployee }) => {
     department: ""
   });
 
+
+  //prefill form
+  useEffect(() => {
+    if (editingEmployee) {
+      setFormData(editingEmployee);
+    }
+  }, [editingEmployee]);
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    addEmployee({ ...formData, id: Date.now() });
+
+    if (editingEmployee) {
+      updateEmployee(formData); // update
+    } else {
+      addEmployee({ ...formData, id: Date.now() }); // add new
+    }
+
     setFormData({ name: "", email: "", role: "", department: "" });
   };
 
@@ -28,6 +42,7 @@ const EmployeeForm = ({ addEmployee }) => {
         onChange={handleChange}
         required
       />
+
       <input
         type="email"
         name="email"
@@ -36,6 +51,7 @@ const EmployeeForm = ({ addEmployee }) => {
         onChange={handleChange}
         required
       />
+
       <input
         type="text"
         name="role"
@@ -44,6 +60,7 @@ const EmployeeForm = ({ addEmployee }) => {
         onChange={handleChange}
         required
       />
+
       <input
         type="text"
         name="department"
@@ -52,6 +69,7 @@ const EmployeeForm = ({ addEmployee }) => {
         onChange={handleChange}
         required
       />
+
       <button type="submit">Add Employee</button>
     </form>
   );

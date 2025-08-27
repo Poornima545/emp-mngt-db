@@ -3,18 +3,16 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { supabase } from "../lib/supabaseClient";
 
-const Signup = () => {
+const SignUp = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    department: "",
-    role: "",
     password: "",
   });
-  const { name, email, department, role, password } = formData;
+
+  const { name, email, password } = formData;
   const [error, setError] = useState("");
   const navigate = useNavigate();
-  const { setUser } = useAuth();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -25,24 +23,19 @@ const Signup = () => {
     e.preventDefault();
     setError("");
 
-    // Creating account with Supabase Auth
-    const { data, error } = await supabase.auth.signUp({
+    const { data, error: signUpError } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: {
-          name,
-          department,
-          role,
-        },
+        data: { name }, 
       },
     });
 
-    if (error) {
-      setError(error.message);
+    if (signUpError) {
+      setError(signUpError.message);
     } else {
-      setUser(data.user);
-      navigate("/login");
+      alert("Signup successful! Please check your email to confirm.");
+      navigate("/login"); 
     }
   };
 
@@ -52,7 +45,7 @@ const Signup = () => {
         <h1>Register</h1>
       </header>
       <form onSubmit={handleSignup}>
-        {error && <p>{error}</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
 
         <input
           type="text"
@@ -67,22 +60,6 @@ const Signup = () => {
           name="email"
           placeholder="Enter Email"
           value={email}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="department"
-          placeholder="Enter Department"
-          value={department}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="role"
-          placeholder="Enter Role"
-          value={role}
           onChange={handleChange}
           required
         />
@@ -104,4 +81,4 @@ const Signup = () => {
   );
 };
 
-export default Signup;
+export default SignUp;
